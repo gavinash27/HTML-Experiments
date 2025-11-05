@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .navbar{
+            background-color: red;
+            display: flex;
+            justify-content: space-between;
+        }
+        .navbar li{
+            color: white;
+            list-style-type: none;
+            float: left;
+            padding: 10px;
+            cursor: pointer;
+        }
+        .navbar li:hover{
+            background-color: #333;
+            box-shadow: black;
+        }
+         .form-container{
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <ul>
+        <li><b>Phone</b></li>
+        <li><b>Contact</b></li>
+        <li><b>About</b></li>
+    </ul>
+    <ul>
+         <li onclick="showform('signupForm')">Signup</li>
+         <li onclick="showform('loginForm')">Login</li>
+    </ul>
+    </div>
+    <div id="signupForm" class="form-container">
+      <h2>Signup Form</h2>
+      <tr>
+        <td><label><b>Username</b></label></td>
+       <td><b>:</b></td>
+       <td>
+        <input type="text" placeholder="Enter user name">
+       </td>
+      </tr><br><br>
+      <tr>
+         <td><label><b>Email ID</b></label></td>
+        <td><b>:</b></td>
+        <td>
+            <input typr="text" placeholder="Enter Email ID">
+        </td>
+      </tr><br><br>
+      <tr>
+         <td><label><b>Create Password</b></label></td>
+        <td><b>:</b></td>
+        <td>
+            <input type="password" placeholder="Enter password">
+        </td>
+      </tr><br><br>
+      <tr>
+        <td><label><b>Confirm Passsword</b></label></td>
+        <td><b>:</b></td>
+        <td>
+            <input type="pwd" placeholder="Confirm password">
+        </td>
+      </tr><br><br>
+      <tr>
+        <td><label><b>Date of Birth</b></label></td>
+        <td><b>:</b></td>
+        <td>
+            <input type="date" placeholder="DD/MM/YYYY">
+        </td>
+      </tr><br><br>
+      <tr>
+         <td><label><b>Phone Number</b></label></td>
+         <td><b>:</b></td>
+         <td>
+            <input type="tel" placeholder="Enter Phone number">
+         </td>
+      </tr><br>
+       <tr><button>Signup</button></tr>
+    </div>
+    <div id="loginForm" class="form-container">
+    <h2>Login Form</h2>
+      <tr>
+        <td><label><b>Username</b></label></td>
+       <td><b>:</b></td>
+       <td>
+        <input type="text" placeholder="Enter user name">
+       </td>
+      </tr><br><br>
+      <tr>
+         <td><label><b>Password</b></label></td>
+        <td><b>:</b></td>
+        <td>
+            <input type="password" placeholder="Enter password">
+        </td>
+      </tr><br>
+       <tr><button>Login</button></tr>
+    </div>
+    <script>
+        function showform(formId){
+            //hide all the opened forms
+            document.querySelectorAll('.form-container').forEach(
+                form => { form.style.display = 'none' }
+            );
+            //open specified form
+            document.getElementById(formId).style.display = 'block';
+        }
+    </script>
+</body>
+</html>
